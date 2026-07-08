@@ -62,6 +62,9 @@ analysis workflows that **scale beyond available memory**, so that
 multi-terabyte assays can be analyzed on modest hardware and in the cloud
 without changing the familiar Bioconductor programming model.
 
+![Runtime/memory scaling of on-disk vs. in-memory workflows across dataset
+size.](images/placeholder-figure.svg){width=100%}
+
 # Computational Pathology
 
 New Bioconductor resources provide access to **histopathology-derived image
@@ -74,12 +77,18 @@ structured for direct integration with existing **genomic and clinical** data
 resources — bridging tissue morphology and molecular data in a single analysis
 environment.
 
+![Example TCGA whole-slide image with deep-learning cell segmentation
+overlay.](images/placeholder-figure.svg){width=100%}
+
 # LLM-Powered Security Auditing
 
 We developed an **LLM-powered framework** for automated security analysis of
 Bioconductor packages, completing an **initial audit of 200+ packages**.
 Results are **publicly accessible**, and a manuscript describing the approach
 and findings is **in preparation**.
+
+![Distribution of findings by severity across the 200+ audited
+packages.](images/placeholder-figure.svg){width=100%}
 
 # Training & Community
 
