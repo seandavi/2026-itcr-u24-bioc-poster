@@ -64,6 +64,9 @@
   // Authors' font size (in pt).
   $if(authors-font-size)$ authors_font_size: $authors-font-size$, $endif$
 
+  // Body text font size (in pt).
+  $if(body-font-size)$ body_font_size: "$body-font-size$", $endif$
+
   // Footer's URL and email font size (in pt).
   $if(footer-url-font-size)$ footer_url_font_size: $footer-url-font-size$, $endif$
 

@@ -4,6 +4,7 @@ format:
   poster-typst:
     size: "48x36"                       # width x height in inches (landscape)
     num-columns: "3"
+    body-font-size: "26"                # pt; bump for readability at poster distance
 
     # --- People -----------------------------------------------------------
     # Superscripts (¹²³…) key each author to the affiliations line below.
