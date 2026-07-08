@@ -1,0 +1,107 @@
+---
+title: "Cancer Genomics: Integrative and Scalable Solutions in R/Bioconductor — Progress Update"
+format:
+  poster-typst:
+    size: "48x36"                       # width x height in inches (landscape)
+    num-columns: "3"
+
+    # --- People -----------------------------------------------------------
+    # Superscripts (¹²³…) key each author to the affiliations line below.
+    poster-authors: "Sean Davis¹, Sehyun Oh², Marcel Ramos², Hervé Pagès³, Ilaria Billato⁴, Eslam Abousamra², Vincent Carey⁵, Lori Kern⁸, Alex Mahmoud, Mohamed Omar⁶, Andres Wokati², Chiara Romualdi⁴, Davide Risso⁷, Levi Waldron²"
+    departments: "¹University of Colorado Anschutz · ²CUNY Graduate School of Public Health · ³Fred Hutchinson Cancer Center · ⁴Biology, Univ. of Padova · ⁵Channing Division, Brigham & Women's / Harvard · ⁶Cedars-Sinai Computational Biomedicine · ⁷Statistical Sciences, Univ. of Padova · ⁸Roswell Park Biostatistics & Bioinformatics"
+
+    # --- Branding ---------------------------------------------------------
+    institution-logo: "/images/logo.svg" # leading / = project-root-relative; swap for a real logo
+    univ-logo-scale: "80"
+
+    # --- Footer -----------------------------------------------------------
+    footer-text: "Bioconductor U24CA289073 · ITCR Annual Meeting 2026"
+    footer-url: "bioconductor.org"
+    footer-emails: "seandavi@gmail.com"
+    footer-color: "1a5276"                # hex WITHOUT leading # (typst rgb())
+
+    keywords: ["Bioconductor", "cancer genomics", "multi-omics", "scalable computing", "R"]
+---
+
+# Overview
+
+**Bioconductor** is an open-source, open-development project providing tools for
+the analysis and comprehension of genomic data in R. With more than **2,200
+community-contributed packages** and over **500,000 unique IP downloads
+annually**, it is one of the most widely used platforms for cancer genomics
+research worldwide.
+
+The **U24CA289073** grant (NCI ITCR) supports the development, maintenance, and
+dissemination of Bioconductor software and data resources, with a focus on
+**scalable infrastructure**, **multi-omic integration**, and **training**. Here
+we report progress across five areas.
+
+## By the numbers
+
+- **2,200+** packages in the ecosystem
+- **500,000+** unique IP downloads / year
+- **200+** packages security-audited
+- **1** cloud-native training platform (Orchestra)
+
+# Multi-omic Data Integration
+
+We continue to develop and maintain a **coordinated ecosystem of packages** for
+patient-centric integration of heterogeneous cancer data types — genomic,
+transcriptomic, epigenomic, and clinical.
+
+Complementary efforts in **metadata harmonization** improve the **FAIR
+compliance** and machine-learning readiness of curated public datasets, making
+large reference collections directly usable in downstream analysis and modeling.
+
+# Scalable Array Infrastructure
+
+A suite of packages provides the **computational backbone** for working with
+large-scale, **on-disk**, and **cloud-native** cancer datasets. These enable
+analysis workflows that **scale beyond available memory**, so that
+multi-terabyte assays can be analyzed on modest hardware and in the cloud
+without changing the familiar Bioconductor programming model.
+
+# Computational Pathology
+
+New Bioconductor resources provide access to **histopathology-derived image
+features** from TCGA whole-slide images, including:
+
+- Deep-learning **cell segmentation** results
+- **Slide-level embeddings**
+
+structured for direct integration with existing **genomic and clinical** data
+resources — bridging tissue morphology and molecular data in a single analysis
+environment.
+
+# LLM-Powered Security Auditing
+
+We developed an **LLM-powered framework** for automated security analysis of
+Bioconductor packages, completing an **initial audit of 200+ packages**.
+Results are **publicly accessible**, and a manuscript describing the approach
+and findings is **in preparation**.
+
+# Training & Community
+
+We developed an introductory **tutorial on agentic coding tools** in the context
+of Bioconductor software development, which has **rapidly gained community
+interest**.
+
+The **Orchestra Platform** is a **cloud-native system** for delivering
+on-demand, isolated bioinformatics workshop environments, enabling **scalable
+training delivery** with pre-configured compute environments.
+
+# Summary
+
+Together, these efforts advance Bioconductor's mission to provide the cancer
+research community with **reliable, interoperable, and scalable** tools for
+data-driven discovery — from multi-omic integration and out-of-memory
+computation to computational pathology, software security, and training.
+
+# Resources & Acknowledgments
+
+- **Project:** [bioconductor.org](https://bioconductor.org)
+- **Install:** `BiocManager::install()`
+- **Support:** [support.bioconductor.org](https://support.bioconductor.org)
+
+This work is supported by **NCI U24CA289073**. We thank the Bioconductor core
+team and the broader package-developer and user community.

@@ -1,0 +1,10 @@
+# Quarto render artifacts
+/.quarto/
+*_files/
+/_output/
+
+# Rendered poster (regenerate with `quarto render`; comment out to commit the PDF)
+poster.pdf
+
+# OS cruft
+.DS_Store
