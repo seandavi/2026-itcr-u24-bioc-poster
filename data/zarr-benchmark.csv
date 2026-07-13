@@ -1,0 +1,13 @@
+format,chunks,operation,seconds
+HDF5,100 x 100,Scattered read,0.615
+Zarr,100 x 100,Scattered read,1.104
+HDF5,1000 x 1000,Scattered read,5.126
+Zarr,1000 x 1000,Scattered read,4.844
+HDF5,100 x 100,Block read,0.559
+Zarr,100 x 100,Block read,1.839
+HDF5,1000 x 1000,Block read,0.431
+Zarr,1000 x 1000,Block read,0.563
+HDF5,100 x 100,Write,46.344
+Zarr,100 x 100,Write,784.013
+HDF5,1000 x 1000,Write,55.903
+Zarr,1000 x 1000,Write,28.968

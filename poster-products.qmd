@@ -1,0 +1,183 @@
+---
+title: "Cancer Genomics: Integrative and Scalable Solutions in R/Bioconductor — Progress Update"
+format:
+  poster-typst:
+    size: "48x36"
+    num-columns: "4"
+    body-font-size: "30"
+    poster-authors: "Sean Davis¹, Sehyun Oh², Marcel Ramos², Hervé Pagès³, Ilaria Billato⁴, Eslam Abousamra², Vincent Carey⁵, Lori Kern⁸, Alex Mahmoud, Mohamed Omar⁶, Andres Wokaty², Nathan Sheffield⁹, Chiara Romualdi⁴, Davide Risso⁷, Levi Waldron²"
+    departments: "¹University of Colorado Anschutz · ²CUNY Graduate School of Public Health · ³Fred Hutchinson Cancer Center · ⁴Biology, Univ. of Padova · ⁵Channing Division, Brigham & Women's / Harvard · ⁶Cedars-Sinai Computational Biomedicine · ⁷Statistical Sciences, Univ. of Padova · ⁸Roswell Park Biostatistics & Bioinformatics · ⁹University of Virginia"
+    title-column-size: "34"
+    footer-text: "Bioconductor U24CA289073 · ITCR Annual Meeting 2026"
+    footer-url: "bioconductor.org"
+    footer-emails: "seandavi@gmail.com"
+    footer-color: "1a5276"
+
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("scripts/poster-common.R")
+```
+
+# What We Shipped
+
+**Bioconductor** provides tools for analysing genomic data in R. The
+**U24CA289073** award (NCI ITCR) funds its scalable infrastructure, multi-omic
+integration, cancer imaging, and training. This poster is a **catalogue of what
+that funded, and what state each piece is in.**
+
+**Five new packages accepted into Bioconductor 3.23 this year.**
+
+```{r}
+#| label: dev-tiles
+#| output: asis
+kpi_grid(c(
+  kpi_tile("5", "packages accepted"),
+  kpi_tile(comma(n_commits), "commits / yr")
+), ncol = 2)
+```
+
+```{r}
+#| label: dev-tiles-2
+#| output: asis
+kpi_grid(c(
+  kpi_tile(n_people, "contributors"),
+  kpi_tile(sprintf("%d / %d", n_active, n_repos), "repos active")
+), ncol = 2)
+```
+
+Counted across **`r n_repos`** repositories carrying the GitHub topic
+**`u24ca289073`**, so the award's output is *self-reporting*. Bots, manuscripts,
+and curated lists excluded.
+
+# ZarrArray
+
+```{r}
+#| label: zarr-card
+#| output: asis
+card_grid(c(
+  card("ZarrArray", "A Zarr backend for DelayedArray. Cloud-resident matrices behave like ordinary R matrices, so SummarizedExperiment and every downstream consumer work unchanged. Reads Zarr directly from S3; writes Zarr v3 by default. Sparse support in review.",
+       status = "Accepted 3 Apr 2026 · Bioc 3.23 · v1.0.0")
+), ncol = 1)
+```
+
+![**Zarr vs HDF5** (1.3M Brain Cell dataset, 27,998 × 50,000). Chunk geometry
+dominates: at 1000×1000 chunks Zarr **writes ~2× faster than HDF5** and reads at
+near parity.](images/fig-zarr-benchmark.svg){width=100%}
+
+Splitting the backend out of **Rarr** also cut that package's dependencies
+**37 → 24**.
+
+# Data Access at Scale
+
+```{r}
+#| label: data-cards
+#| output: asis
+card_grid(c(
+  card("GEOquery · getRNASeqData()", "Returns NCBI's precomputed RNA-seq counts as a SummarizedExperiment, unlocking >1 million RNA-seq samples whose quantifications were previously unreachable from R.",
+       status = "Shipping"),
+  card("omicidx", "Daily NCBI metadata as Parquet over plain HTTPS — query with DuckDB, no API key, no download. 42.8M SRA runs · 8.5M GEO samples · 51M BioSamples.",
+       status = "data-omicidx.cancerdatasci.org"),
+  card("bedbaser", "R client for BEDbase: text search over 662,590 BED files, 22,069 BEDsets, 108 genomes — returned as GRanges. refget Sequence Collections, led by this thrust, is now an approved GA4GH standard.",
+       status = "Bioc 3.23 · v1.4.0")
+), ncol = 1)
+```
+
+# Metadata Harmonization
+
+```{r}
+#| label: meta-cards
+#| output: asis
+card_grid(c(
+  card("OmicsMLRepoR", "Ontology-aware search over manually harmonized metadata: 212,027 samples across 468 studies. Treatment data scattered across 254 cBioPortal attributes was condensed into ONE, making cross-study treatment queries possible.",
+       status = "Published · Database 2026"),
+  card("MetaHarmonizer", "Maps arbitrary metadata onto a target schema (71.6% top-1, GDC benchmark) and values onto ontology terms (77.9–95.5%), locally and deterministically. Its control experiment found three of five LLMs reproduce 80–100% of a public benchmark's identifiers from memory.",
+       status = "Preprint · bioRxiv 2026")
+), ncol = 1)
+```
+
+# Computational Pathology
+
+Three packages, all **accepted and released at v1.0.0 in Bioconductor 3.23**:
+**imageFeatureTCGA** (data access), **imageTCGAutils** (spatial utilities),
+**HistoImagePlot** (visualisation).
+
+Deep-learning features from **every TCGA diagnostic slide** — **11,765 images ·
+9,640 cases · 32 cancer types** — as standard Bioconductor objects. HoVer-Net
+nuclear segmentation plus Prov-GigaPath 768-dim slide embeddings, **13.6 TB
+across 73,336 objects, anonymous access, no login**. `linkTCGA()` joins them to
+`curatedTCGAData` as a `MultiAssayExperiment`.
+
+![HoVer-Net segmentation on a TCGA slide, coloured by cell
+type.](images/hovernet-overlay.png){width=100%}
+
+# Security Auditing
+
+An **LLM-powered auditor**: clone each package from Bioconductor git, submit R
+and native source under a fixed rubric, force each finding into one of 19
+labels with a severity. **222 packages** audited; **201 (90.5%)** had ≥1 finding.
+
+![**683 findings.** Unvalidated LLM output, undergoing maintainer review before
+disclosure.](images/fig-security-severity.svg){width=100%}
+
+![Security-specific finding classes.](images/fig-security-category.svg){width=100%}
+
+Manuscript in preparation.
+
+# Training & Community
+
+```{r}
+#| label: misc-cards
+#| output: asis
+card_grid(c(
+  card("Orchestra", "Kubernetes-native workshop platform. Each participant gets an isolated RStudio session on demand; node pools scale to zero so idle workshops cost nothing, and participants extend their own sessions.",
+       status = "orchestraplatform.org"),
+  card("Venice Spatial Hackathon", "27 researchers, 4 teams, 3 days. A 35,558 × 48,002 px slide with 333,207 nuclei would not load in memory at all; the chunked raster–polygon pipeline handles it in 986 s.",
+       status = "BioHackrXiv · in submission"),
+  card("Agentic coding + AI skills", "An introduction to agentic coding for Bioconductor developers, plus a shared agent-skill library now hosted under the Bioconductor org.",
+       status = "Community resource")
+), ncol = 1)
+```
+
+# Selected Outputs
+
+**Published**
+
+- **OmicsMLRepoR** — curation and harmonization of metagenomic and cancer-genomic
+  metadata. *Database* (2026). `10.1093/database/baag027`
+- **refget Sequence Collections** — an **approved GA4GH standard**, led by this
+  project's genomic-region thrust.
+
+**Preprints / in submission**
+
+- **MetaHarmonizer** — metadata harmonization, and a contamination control for
+  inflated LLM benchmark scores. bioRxiv (2026).
+- **Spatial Data & Image Analysis Hackathon** — BioHackrXiv, in submission.
+
+**Accepted into Bioconductor 3.23**
+
+`ZarrArray` · `imageFeatureTCGA` · `imageTCGAutils` · `HistoImagePlot` · `bedbaser`
+
+# Ecosystem Context
+
+```{r}
+#| label: eco-tiles
+#| output: asis
+kpi_grid(c(
+  kpi_tile(comma(3810), "packages"),
+  kpi_tile("1.79", "median RCR")
+), ncol = 2)
+```
+
+Across all of Bioconductor: **3,810 packages**, **1,672 maintainers**, **498K
+citations**, **433 NIH grants** supported. A **median RCR of 1.79** means the
+median Bioconductor paper is cited at **1.8× the NIH average**.
+
+Supported by **NCI U24CA289073**. `BiocManager::install()` ·
+[github.com/topics/u24ca289073](https://github.com/topics/u24ca289073)
