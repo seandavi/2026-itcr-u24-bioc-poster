@@ -31,44 +31,7 @@ execute:
 #| label: setup
 #| include: false
 
-library(dplyr)
-library(readr)
-library(scales)
-library(jsonlite)
-library(knitr)
-
-repo_stats <- read_csv("data/repo-stats.csv", show_col_types = FALSE)
-contributors <- read_csv("data/contributors.csv", show_col_types = FALSE)
-meta <- read_json("data/fetch-meta.json", simplifyVector = TRUE)
-
-# The value carries the accent; the label stays in recessive ink. Colour is
-# decorative here — every tile is legible from the text alone.
-BLUE_DARK <- "#1a5276"
-INK <- "#52514e"
-TILE_BG <- "#eef3f9"
-
-# A stat tile: big number over a caption. Emitted as raw Typst.
-kpi_tile <- function(value, label) {
-  sprintf(
-    'box(fill: rgb("%s"), radius: 8pt, inset: 16pt, width: 100%%)[
-       #align(center)[
-         #text(size: 58pt, weight: "bold", fill: rgb("%s"))[%s]
-         #linebreak()
-         #text(size: 20pt, fill: rgb("%s"))[%s]
-       ]
-     ]',
-    TILE_BG, BLUE_DARK, value, INK, label
-  )
-}
-
-# Lay tiles out `ncol` across, as a Typst grid.
-kpi_grid <- function(tiles, ncol = 3) {
-  cat("```{=typst}\n#grid(\n  columns: (")
-  cat(paste(rep("1fr", ncol), collapse = ", "))
-  cat("),\n  column-gutter: 14pt,\n  row-gutter: 14pt,\n  ")
-  cat(paste(tiles, collapse = ",\n  "))
-  cat("\n)\n```\n")
-}
+source("scripts/poster-common.R")
 ```
 
 # Overview
@@ -92,23 +55,6 @@ we report progress across five areas.
 - **1** cloud-native training platform (Orchestra)
 
 # Development Activity: Past 365 Days
-
-```{r}
-#| label: kpis
-#| include: false
-
-n_repos <- nrow(repo_stats)
-n_active <- sum(repo_stats$commits > 0)
-n_commits <- sum(repo_stats$commits)
-n_prs <- sum(repo_stats$merged_prs)
-n_people <- nrow(contributors)
-n_stars <- sum(repo_stats$stars)   # cumulative, all-time — not a 365-day count
-n_forks <- sum(repo_stats$forks)   # likewise cumulative
-n_closed <- sum(repo_stats$issues_closed)
-n_opened <- sum(repo_stats$issues_opened)
-close_rate <- round(100 * n_closed / n_opened)
-```
-
 Every repository funded by this award carries the GitHub topic
 **`u24ca289073`**, so the grant's software output is *self-reporting*: the
 numbers below are counted straight from the GitHub API across all
