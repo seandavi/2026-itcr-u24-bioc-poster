@@ -57,10 +57,20 @@ The script authenticates via the `gh` CLI (falling back to `$GITHUB_PAT`, then
 poster reads only those cached files, so **rendering never hits the network** and
 is reproducible offline. Re-run the script whenever you want fresher numbers.
 
-Two windows are used deliberately: headline counts use the strict trailing 365
-days, while the monthly commit chart is drawn from 12 *complete* calendar months
-(a half-month bar at either end would read as a collapse in activity). Bot
-accounts are excluded from commit and contributor counts.
+The section renders as a grid of KPI stat tiles (raw Typst emitted from R), plus
+a short table of the most-adopted packages.
+
+Two caveats the poster states explicitly, because they are easy to misread:
+
+- **Commits, contributors, PRs, releases, active repos, and close rate** are all
+  counted over the trailing 365 days.
+- **Stars and forks are cumulative all-time totals**, not 365-day gains — GitHub
+  does not expose per-period star counts without replaying the full star event
+  log, and an all-time total is the honest thing to show.
+
+Bot accounts are excluded from commit and contributor counts. The script also
+writes `data/commits-monthly.csv` (a 12-complete-month commit series) which the
+poster no longer plots but which is kept for reuse.
 
 ## To do before printing
 
