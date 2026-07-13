@@ -14,7 +14,7 @@
   departments: "Department Name",
 
   // University logo.
-  univ_logo: "Logo Path",
+  univ_logo: none,
 
   // Footer text.
   // For instance, Name of Conference, Date, Location.
@@ -166,17 +166,26 @@
   }
 
   // Arranging the logo, title, authors, and department in the header.
+  let title_block = (
+    text(title_font_size, title + "\n\n") +
+    text(authors_font_size, emph(authors) + "   (" + departments + ") ")
+  )
+
   align(center,
-    grid(
-      rows: 2,
-      columns: (univ_logo_column_size, title_column_size),
-      column-gutter: 0pt,
-      row-gutter: 50pt,
-      image(univ_logo, width: univ_logo_scale),
-      text(title_font_size, title + "\n\n") + 
-      text(authors_font_size, emph(authors) + 
-          "   (" + departments + ") "),
-    )
+    // With no institution logo, the title block takes the full title column
+    // instead of leaving an empty grid cell where the logo would have been.
+    if univ_logo == none or univ_logo == "" {
+      block(width: title_column_size, title_block)
+    } else {
+      grid(
+        rows: 2,
+        columns: (univ_logo_column_size, title_column_size),
+        column-gutter: 0pt,
+        row-gutter: 50pt,
+        image(univ_logo, width: univ_logo_scale),
+        title_block,
+      )
+    }
   )
 
   // Start three column mode and configure paragraph properties.

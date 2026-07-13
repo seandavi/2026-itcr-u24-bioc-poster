@@ -29,17 +29,44 @@ than install it into a global Typst package dir, it is **vendored in-tree** at
 `_extensions/quarto-ext/poster/typst-poster-lib.typ` and imported by relative
 path — so the repo is self-contained and the template code is reviewable in git.
 
-Two local modifications to the vendored library:
+Three local modifications to the vendored library:
 
 1. Heading `show` rule updated from the removed `locate(loc => …)` API to
    `context { counter(heading).get() }` for Typst ≥ 0.12.
 2. Import rewired to the local vendored file (no `@local`/`@preview` dependency).
+3. The header logo is optional. With no `institution-logo` set, the title/author
+   block spans the full `title-column-size` instead of leaving an empty grid
+   cell. This poster runs without a logo and sets `title-column-size: "34"`
+   (≈70% of the 48in width).
+
+## Repo activity stats
+
+The "Development Activity" section is generated from **every GitHub repo
+carrying the topic [`u24ca289073`](https://github.com/search?q=topic%3Au24ca289073&type=repositories)**
+— the grant number. Tag a repo with that topic and it is picked up automatically
+on the next refresh; nothing in the poster needs editing.
+
+Stats cover a rolling **365-day** window. Refresh them with:
+
+```bash
+Rscript scripts/fetch-repo-stats.R    # writes data/*.csv + data/fetch-meta.json
+```
+
+The script authenticates via the `gh` CLI (falling back to `$GITHUB_PAT`, then
+`~/.github_pat`) and caches its results into `data/`, which is committed. The
+poster reads only those cached files, so **rendering never hits the network** and
+is reproducible offline. Re-run the script whenever you want fresher numbers.
+
+Two windows are used deliberately: headline counts use the strict trailing 365
+days, while the monthly commit chart is drawn from 12 *complete* calendar months
+(a half-month bar at either end would read as a collapse in activity). Bot
+accounts are excluded from commit and contributor counts.
 
 ## To do before printing
 
-- [ ] Replace `images/logo.svg` with the real institution / Bioconductor logo.
 - [ ] Verify all author names and affiliation numbers against the abstract.
-- [ ] Add figures/results to fill columns 2–3 (see below).
+- [ ] Replace the remaining figure placeholders in columns 2–3 (see below).
+- [ ] Re-run `scripts/fetch-repo-stats.R` shortly before printing.
 - [ ] Confirm the required print size with the conference.
 
 ### Adding figures

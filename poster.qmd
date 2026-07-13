@@ -12,8 +12,8 @@ format:
     departments: "¹University of Colorado Anschutz · ²CUNY Graduate School of Public Health · ³Fred Hutchinson Cancer Center · ⁴Biology, Univ. of Padova · ⁵Channing Division, Brigham & Women's / Harvard · ⁶Cedars-Sinai Computational Biomedicine · ⁷Statistical Sciences, Univ. of Padova · ⁸Roswell Park Biostatistics & Bioinformatics"
 
     # --- Branding ---------------------------------------------------------
-    institution-logo: "/images/logo.svg" # leading / = project-root-relative; swap for a real logo
-    univ-logo-scale: "80"
+    # No institution logo: the title/author block spans ~70% of the 48in width.
+    title-column-size: "34"
 
     # --- Footer -----------------------------------------------------------
     footer-text: "Bioconductor U24CA289073 · ITCR Annual Meeting 2026"
@@ -22,7 +22,49 @@ format:
     footer-color: "1a5276"                # hex WITHOUT leading # (typst rgb())
 
     keywords: ["Bioconductor", "cancer genomics", "multi-omics", "scalable computing", "R"]
+
+execute:
+  echo: false
+  warning: false
+  message: false
 ---
+
+```{r}
+#| label: setup
+#| include: false
+
+library(dplyr)
+library(readr)
+library(ggplot2)
+library(scales)
+library(jsonlite)
+library(knitr)
+
+repo_stats <- read_csv("data/repo-stats.csv", show_col_types = FALSE)
+commits_monthly <- read_csv("data/commits-monthly.csv", show_col_types = FALSE)
+contributors <- read_csv("data/contributors.csv", show_col_types = FALSE)
+meta <- read_json("data/fetch-meta.json", simplifyVector = TRUE)
+
+# Sequential single-hue blue; the darker step is reserved for emphasis. Ink and
+# grid tokens keep the chrome recessive so the data carries the color.
+BLUE <- "#2a78d6"
+BLUE_DARK <- "#1a5276"
+INK <- "#52514e"
+MUTED <- "#898781"
+GRID <- "#e1e0d9"
+
+theme_poster <- function(base_size = 13) {
+  theme_minimal(base_size = base_size) +
+    theme(
+      text = element_text(colour = INK),
+      axis.text = element_text(colour = MUTED, size = rel(0.95)),
+      axis.title = element_blank(),
+      panel.grid.minor = element_blank(),
+      panel.grid.major = element_line(colour = GRID, linewidth = 0.3),
+      plot.margin = margin(4, 10, 4, 4)
+    )
+}
+```
 
 # Overview
 
@@ -43,6 +85,104 @@ we report progress across five areas.
 - **500,000+** unique IP downloads / year
 - **200+** packages security-audited
 - **1** cloud-native training platform (Orchestra)
+
+# Development Activity: Past 365 Days
+
+```{r}
+#| label: kpis
+#| include: false
+
+n_repos <- nrow(repo_stats)
+n_active <- sum(repo_stats$commits > 0)
+n_commits <- sum(repo_stats$commits)
+n_prs <- sum(repo_stats$merged_prs)
+n_people <- nrow(contributors)
+n_releases <- sum(repo_stats$releases)
+n_stars <- sum(repo_stats$stars)
+n_closed <- sum(repo_stats$issues_closed)
+n_opened <- sum(repo_stats$issues_opened)
+close_rate <- round(100 * n_closed / n_opened)
+```
+
+Every repository funded by this award carries the GitHub topic
+**`u24ca289073`**, so the grant's software output is *self-reporting*: the
+figures below are counted straight from the GitHub API across all
+**`r n_repos`** tagged repositories, as of `r format(as.Date(meta$window_end), "%d %B %Y")`.
+
+- **`r comma(n_commits)`** commits by **`r n_people`** contributors
+- **`r n_prs`** pull requests merged · **`r n_releases`** releases shipped
+- **`r n_active` of `r n_repos`** repositories actively developed
+- **`r n_closed`** issues closed vs. **`r n_opened`** opened (**`r close_rate`%** close rate)
+- **`r comma(n_stars)`** GitHub stars across the portfolio
+
+```{r}
+#| label: fig-commits
+#| fig-cap: !expr sprintf("Commits per month across all %d grant repositories (%s to %s). Bot commits excluded.", n_repos, format(as.Date(meta$series_start), "%b %Y"), format(as.Date(meta$series_end), "%b %Y"))
+#| fig-width: 8
+#| fig-height: 2.5
+#| out-width: 100%
+
+ggplot(commits_monthly, aes(month, commits)) +
+  geom_col(fill = BLUE, width = 22) +
+  geom_text(
+    aes(label = commits),
+    vjust = -0.45, size = 4, colour = INK, fontface = "bold"
+  ) +
+  scale_x_date(date_breaks = "1 month", date_labels = "%b") +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.15))) +
+  theme_poster() +
+  theme(
+    panel.grid.major.x = element_blank(),
+    axis.text.y = element_blank(),
+    panel.grid.major.y = element_blank()
+  )
+```
+
+```{r}
+#| label: fig-top-repos
+#| fig-cap: "Most actively developed repositories. Bars show commits; contributor counts are labelled at right."
+#| fig-width: 8
+#| fig-height: 3.6
+#| out-width: 100%
+
+top_repos <- repo_stats |>
+  slice_max(commits, n = 10) |>
+  mutate(
+    short = sub("^.*/", "", repo),
+    short = factor(short, levels = rev(short))
+  )
+
+ggplot(top_repos, aes(commits, short)) +
+  geom_col(fill = BLUE, width = 0.68) +
+  geom_text(
+    aes(label = sprintf("%d  (%d dev)", commits, contributors)),
+    hjust = -0.12, size = 3.9, colour = INK
+  ) +
+  scale_x_continuous(expand = expansion(mult = c(0, 0.36))) +
+  theme_poster() +
+  theme(
+    axis.text.x = element_blank(),
+    panel.grid.major.y = element_blank(),
+    panel.grid.major.x = element_blank(),
+    axis.text.y = element_text(colour = INK, size = rel(1.05))
+  )
+```
+
+```{r}
+#| label: tbl-popular
+#| tbl-cap: "Most-used packages by community adoption, with activity over the same 365-day window."
+
+repo_stats |>
+  slice_max(stars, n = 6) |>
+  transmute(
+    Package = sub("^.*/", "", repo),
+    Stars = stars,
+    Forks = forks,
+    Commits = commits,
+    Devs = contributors
+  ) |>
+  kable(align = c("l", "r", "r", "r", "r"))
+```
 
 # Multi-omic Data Integration
 
@@ -86,9 +226,6 @@ We developed an **LLM-powered framework** for automated security analysis of
 Bioconductor packages, completing an **initial audit of 200+ packages**.
 Results are **publicly accessible**, and a manuscript describing the approach
 and findings is **in preparation**.
-
-![Distribution of findings by severity across the 200+ audited
-packages.](images/placeholder-figure.svg){width=100%}
 
 # Training & Community
 
