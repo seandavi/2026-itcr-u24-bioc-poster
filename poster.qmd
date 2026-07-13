@@ -21,8 +21,6 @@ format:
     footer-emails: "seandavi@gmail.com"
     footer-color: "1a5276"                # hex WITHOUT leading # (typst rgb())
 
-    keywords: ["Bioconductor", "cancer genomics", "multi-omics", "scalable computing", "R"]
-
 execute:
   echo: false
   warning: false
