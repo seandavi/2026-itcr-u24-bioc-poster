@@ -74,6 +74,10 @@ HDF5** and reads at near parity.](images/fig-zarr-benchmark.svg){width=100%}
 Extracting the backend from **Rarr** also cut that package's dependencies
 **37 → 24**.
 
+```{=typst}
+#colbreak()
+```
+
 # Data Access at Scale
 
 ```{r}
@@ -107,6 +111,10 @@ card_grid(c(
 ), ncol = 1)
 ```
 
+```{=typst}
+#colbreak()
+```
+
 # Every TCGA Slide, as Bioconductor Objects
 
 **imageFeatureTCGA**, **imageTCGAutils** and **HistoImagePlot** were all
@@ -134,10 +142,13 @@ carried at least one finding.
 output**, undergoing maintainer review before
 disclosure.](images/fig-security-severity.svg){width=100%}
 
-![Security-specific finding classes. Memory-safety findings concentrate in C/C++
-code.](images/fig-security-category.svg){width=100%}
-
+Leading *security-specific* classes: **memory safety** (94, mostly in C/C++),
+**unsafe eval/parse** (40), **path traversal** (35), **integer overflow** (35).
 Manuscript in preparation.
+
+```{=typst}
+#colbreak()
+```
 
 # Training & Community
 
@@ -175,9 +186,9 @@ Peer-reviewed papers acknowledging this award (NIH RePORTER):
 - **Unearthing soil biodiversity through collaborative genomic research and
   education.** BioDIGS Consortium. *Nature Genetics* (2026).
 
-Plus preprints on **benchmarking large-scale single-cell analysis** (Billato,
-Risso) and **omicsGMF** (Segers, Clement), and the **refget Sequence
-Collections** standard — now an **approved GA4GH product**.
+Plus preprints on **large-scale single-cell benchmarking** (Billato, Risso) and
+**omicsGMF** (Segers, Clement), and **refget Sequence Collections** — now an
+**approved GA4GH standard**.
 
 # The Ecosystem in Context
 
@@ -190,11 +201,7 @@ kpi_grid(c(
 ), ncol = 2)
 ```
 
-Across all of Bioconductor: **3,810 packages**, **1,672 maintainers**, **498K
-citations**, **433 NIH grants** supported. A **median RCR of 1.79** means the
-median Bioconductor paper is cited at **1.8× the NIH average** — yet only **21%**
-of packages have a linked publication, so the impact of the rest is invisible to
-bibliometrics.
-
-Supported by **NCI U24CA289073** · `BiocManager::install()` ·
-[github.com/topics/u24ca289073](https://github.com/topics/u24ca289073)
+**3,810 packages** · **1,672 maintainers** · **498K citations** · **433 NIH
+grants** supported. A **median RCR of 1.79** means the median Bioconductor paper
+is cited at **1.8× the NIH average** — yet only **21%** of packages have a linked
+publication, so the impact of the rest is invisible to bibliometrics.
