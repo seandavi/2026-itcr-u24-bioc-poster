@@ -102,7 +102,6 @@ n_active <- sum(repo_stats$commits > 0)
 n_commits <- sum(repo_stats$commits)
 n_prs <- sum(repo_stats$merged_prs)
 n_people <- nrow(contributors)
-n_releases <- sum(repo_stats$releases)
 n_stars <- sum(repo_stats$stars)   # cumulative, all-time — not a 365-day count
 n_forks <- sum(repo_stats$forks)   # likewise cumulative
 n_closed <- sum(repo_stats$issues_closed)
@@ -113,7 +112,8 @@ close_rate <- round(100 * n_closed / n_opened)
 Every repository funded by this award carries the GitHub topic
 **`u24ca289073`**, so the grant's software output is *self-reporting*: the
 numbers below are counted straight from the GitHub API across all
-**`r n_repos`** tagged repositories, as of `r format(as.Date(meta$window_end), "%d %B %Y")`.
+**`r n_repos`** tagged **software** repositories, as of
+`r format(as.Date(meta$window_end), "%d %B %Y")`.
 
 ```{r}
 #| label: kpi-tiles
@@ -124,13 +124,15 @@ kpi_grid(c(
   kpi_tile(n_people, "contributors"),
   kpi_tile(n_prs, "pull requests merged"),
   kpi_tile(sprintf("%d / %d", n_active, n_repos), "repositories active"),
-  kpi_tile(n_releases, "releases shipped"),
+  kpi_tile(n_closed, "issues closed"),
   kpi_tile(paste0(close_rate, "%"), "issue close rate")
 ), ncol = 3)
 ```
 
-All six figures cover the **past 365 days**. Commits exclude bot accounts;
-the close rate is `r n_closed` issues closed against `r n_opened` opened.
+All six figures cover the **past 365 days**. Commits exclude bot accounts, and
+`r meta$n_excluded` tagged-but-non-software repositories (manuscripts, a curated
+link list, a chat archive) are left out entirely. Issues closed are counted
+against `r n_opened` opened.
 
 Community adoption is **cumulative, not a 365-day count** — the portfolio has
 attracted **`r comma(n_stars)` GitHub stars** and **`r comma(n_forks)` forks**

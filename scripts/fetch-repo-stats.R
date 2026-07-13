@@ -24,6 +24,18 @@ OUT_DIR <- "data"
 # counts and from the commit series.
 BOT_PATTERN <- "\\[bot\\]$|^(github-actions|dependabot|renovate|codecov|web-flow|actions-user)$"
 
+# Tagged with the grant topic, but not software — reporting them as development
+# activity would overstate it. The awesome-list in particular carries more stars
+# than any actual package. Training material and project-admin repos are
+# deliberately NOT excluded; they are kept in the counts.
+NOT_SOFTWARE <- c(
+  "seandavi/awesome-cancer-variant-resources",      # curated link list
+  "waldronlab/community-bioc-archive",              # Slack text archive
+  "seandavi/2026-venice-spatial-hackathon-manuscript", # manuscript
+  "billila/pca_scwf_paper",                         # manuscript
+  "waldronlab/RaggedExperiment_SoftNote"            # software note (manuscript)
+)
+
 github_token <- function() {
   from_env <- Sys.getenv(c("GITHUB_PAT", "GITHUB_TOKEN"))
   from_env <- from_env[nzchar(from_env)]
@@ -65,7 +77,7 @@ message(
 
 # --- 1. Which repos carry the grant topic? -----------------------------------
 
-repos <- gh::gh(
+tagged <- gh::gh(
   "/search/repositories",
   q = paste0("topic:", TOPIC),
   per_page = 100,
@@ -74,7 +86,22 @@ repos <- gh::gh(
 )$items |>
   map_chr("full_name")
 
-message("Found ", length(repos), " repos with topic '", TOPIC, "'")
+repos <- setdiff(tagged, NOT_SOFTWARE)
+
+message("Found ", length(tagged), " repos with topic '", TOPIC, "'")
+message(
+  "Excluding ", length(intersect(tagged, NOT_SOFTWARE)), " non-software repos; ",
+  length(repos), " remain"
+)
+
+# A typo'd entry in NOT_SOFTWARE would silently fail to exclude anything.
+missing <- setdiff(NOT_SOFTWARE, tagged)
+if (length(missing)) {
+  warning(
+    "NOT_SOFTWARE entries no longer carry the topic (stale?): ",
+    paste(missing, collapse = ", ")
+  )
+}
 
 # --- 2. Per-repo stats via GraphQL -------------------------------------------
 # One query per repo gets metadata, releases, in-window issue/PR counts, and the
@@ -241,6 +268,9 @@ write_json(
   list(
     topic = TOPIC,
     window_days = WINDOW_DAYS,
+    n_tagged = length(tagged),
+    n_excluded = length(intersect(tagged, NOT_SOFTWARE)),
+    excluded = intersect(tagged, NOT_SOFTWARE),
     window_start = since_date,
     window_end = format(as.Date(now), "%Y-%m-%d"),
     series_start = format(as_date(fetch_since), "%Y-%m-%d"),
