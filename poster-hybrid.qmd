@@ -25,35 +25,44 @@ execute:
 source("scripts/poster-common.R")
 ```
 
-# What This Award Built
+# Bioconductor, and This Award
 
 **Bioconductor** provides tools for the analysis of genomic data in R.
 **U24CA289073** (NCI ITCR) funds its scalable infrastructure, data access,
 multi-omic integration, cancer imaging, and training.
 
 ```{r}
-#| label: head-tiles
+#| label: eco-tiles
+#| output: asis
+kpi_grid(c(
+  kpi_tile(comma(3810), "packages"),
+  kpi_tile(comma(1672), "maintainers"),
+  kpi_tile("1.79", "median RCR")
+), ncol = 3)
+```
+
+A **median RCR of 1.79** means the median Bioconductor paper is cited at **1.8×
+the NIH average** — yet only **21%** of packages have a linked publication, so
+the impact of the rest is invisible to bibliometrics.
+
+## This year, under this award
+
+```{r}
+#| label: dev-tiles
 #| output: asis
 kpi_grid(c(
   kpi_tile("5", "packages accepted"),
-  kpi_tile("6", "papers published")
-), ncol = 2)
+  kpi_tile("6", "papers published"),
+  kpi_tile(comma(n_commits), "commits"),
+  kpi_tile(n_people, "contributors"),
+  kpi_tile(n_prs, "PRs merged"),
+  kpi_tile(sprintf("%d / %d", n_active, n_repos), "repos active")
+), ncol = 3)
 ```
 
-```{r}
-#| label: head-tiles-2
-#| output: asis
-kpi_grid(c(
-  kpi_tile(comma(n_commits), "commits / yr"),
-  kpi_tile(n_people, "contributors")
-), ncol = 2)
-```
-
-Development is counted across **`r n_repos`** repositories carrying the GitHub
-topic **`u24ca289073`**, so the award's software output is *self-reporting*:
-**`r n_active`** were actively developed, with **`r n_prs`** pull requests merged
-and an **`r close_rate`%** issue close rate. Bots, manuscripts and curated lists
-are excluded.
+Counted across **`r n_repos`** repositories carrying the GitHub topic
+**`u24ca289073`**, so the award's software output is *self-reporting*. Bots,
+manuscripts and curated lists are excluded.
 
 # Cloud-Native Arrays: ZarrArray
 
@@ -111,6 +120,22 @@ card_grid(c(
 ), ncol = 1)
 ```
 
+
+# Multi-omic and Spatial Integration
+
+```{r}
+#| label: mae-cards
+#| output: asis
+card_grid(c(
+  card("MultiAssayExperiment",
+       "The container the ecosystem integrates through: one patient-centric object holding genomic, transcriptomic, epigenomic and clinical assays, fed by curatedTCGAData and cBioPortalData. This year it gained row-level filtering — subsetByRowData() and intersectByRowData() — and switched to h5mread for HDF5 dimnames, tying the integration layer directly to the array work above.",
+       status = "Bioc 3.23 · v1.38"),
+  card("VisiumIO, TENxIO, XeniumIO",
+       "Spatial transcriptomics I/O. VisiumIO gained Visium HD segmented outputs from the Space Ranger V4 pipeline, importing nucleus and cell segmentation via GeoJSON and Parquet mapping files — at 110 commits, the busiest repository in the entire portfolio this year.",
+       status = "Most active repo, 2025-26")
+), ncol = 1)
+```
+
 ```{=typst}
 #colbreak()
 ```
@@ -138,12 +163,10 @@ an LLM under a fixed rubric that forces every finding into one of **19
 standardized labels** with a severity. **222 packages** audited; **201 (90.5%)**
 carried at least one finding.
 
-![**683 findings** across 222 core packages. These are **unvalidated LLM
-output**, undergoing maintainer review before
-disclosure.](images/fig-security-severity.svg){width=100%}
+![**683 findings** across 222 core packages. Memory-safety findings concentrate
+in C/C++ code. These are **unvalidated LLM output**, undergoing maintainer review
+before disclosure.](images/fig-security-audit.svg){width=100%}
 
-Leading *security-specific* classes: **memory safety** (94, mostly in C/C++),
-**unsafe eval/parse** (40), **path traversal** (35), **integer overflow** (35).
 Manuscript in preparation.
 
 ```{=typst}
@@ -189,19 +212,3 @@ Peer-reviewed papers acknowledging this award (NIH RePORTER):
 Plus preprints on **large-scale single-cell benchmarking** (Billato, Risso) and
 **omicsGMF** (Segers, Clement), and **refget Sequence Collections** — now an
 **approved GA4GH standard**.
-
-# The Ecosystem in Context
-
-```{r}
-#| label: eco-tiles
-#| output: asis
-kpi_grid(c(
-  kpi_tile(comma(3810), "packages"),
-  kpi_tile("1.79", "median RCR")
-), ncol = 2)
-```
-
-**3,810 packages** · **1,672 maintainers** · **498K citations** · **433 NIH
-grants** supported. A **median RCR of 1.79** means the median Bioconductor paper
-is cited at **1.8× the NIH average** — yet only **21%** of packages have a linked
-publication, so the impact of the rest is invisible to bibliometrics.

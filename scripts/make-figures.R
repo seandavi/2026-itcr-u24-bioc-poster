@@ -10,6 +10,7 @@ suppressPackageStartupMessages({
   library(ggplot2)
   library(forcats)
   library(scales)
+  library(patchwork)
 })
 
 INK <- "#52514e"
@@ -77,43 +78,48 @@ ggsave("images/fig-zarr-benchmark.svg", p_zarr, width = 8, height = 3.2)
 # --- 2. Security audit --------------------------------------------------------
 # Source: BiocSecurityAudit security_severity_matrix.csv (222 packages audited).
 
+# Two panels side by side: severity as vertical columns (four short labels), and
+# category as horizontal bars (long labels need the horizontal run). Composed
+# into one SVG so the poster places them as a single figure.
+
 sev <- read_csv("data/security-severity.csv", show_col_types = FALSE) |>
   mutate(severity = factor(severity, levels = c("Critical", "High", "Medium", "Low")))
 
-p_sev <- ggplot(sev, aes(fct_rev(severity), findings, fill = severity)) +
-  geom_col(width = 0.68) +
-  geom_text(aes(label = findings), hjust = -0.18, size = 4.6, colour = INK, fontface = "bold") +
-  coord_flip() +
+p_sev <- ggplot(sev, aes(severity, findings, fill = severity)) +
+  geom_col(width = 0.7) +
+  geom_text(aes(label = findings), vjust = -0.4, size = 4.4, colour = INK, fontface = "bold") +
   scale_fill_manual(values = SEV_COLS, guide = "none") +
-  scale_y_continuous(expand = expansion(mult = c(0, 0.18))) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.16))) +
+  labs(subtitle = "683 findings by severity") +
   theme_poster() +
   theme(
-    axis.text.x = element_blank(),
-    axis.text.y = element_text(colour = INK, size = rel(1.15)),
-    panel.grid.major = element_blank()
+    axis.text.y = element_blank(),
+    axis.text.x = element_text(colour = INK, size = rel(1.05)),
+    panel.grid.major = element_blank(),
+    plot.subtitle = element_text(colour = INK, face = "bold", size = rel(1.05))
   )
 
-ggsave("images/fig-security-severity.svg", p_sev, width = 8, height = 2.4)
-
-# Categories: only the security-specific classes. The audit's three largest
-# buckets (OTHER, INPUT_VALIDATION, ERROR_HANDLING) are code-quality findings,
-# not exploitable vulnerabilities, and leading with them would overstate the
-# security story — so they are deliberately excluded here.
+# Only the security-specific classes. The audit's three largest buckets (OTHER,
+# INPUT_VALIDATION, ERROR_HANDLING) are code-quality findings, not exploitable
+# vulnerabilities; leading with them would overstate the security story.
 cat_df <- read_csv("data/security-category.csv", show_col_types = FALSE) |>
-  slice_max(occurrences, n = 10) |>
+  slice_max(occurrences, n = 8) |>
   mutate(category = fct_reorder(category, occurrences))
 
 p_cat <- ggplot(cat_df, aes(occurrences, category)) +
-  geom_col(fill = "#bf3b3b", width = 0.68) +
-  geom_text(aes(label = occurrences), hjust = -0.25, size = 4, colour = INK) +
-  scale_x_continuous(expand = expansion(mult = c(0, 0.16))) +
+  geom_col(fill = "#bf3b3b", width = 0.7) +
+  geom_text(aes(label = occurrences), hjust = -0.28, size = 3.9, colour = INK) +
+  scale_x_continuous(expand = expansion(mult = c(0, 0.2))) +
+  labs(subtitle = "Security-specific classes") +
   theme_poster() +
   theme(
     axis.text.x = element_blank(),
-    axis.text.y = element_text(colour = INK, size = rel(1.05)),
-    panel.grid.major = element_blank()
+    axis.text.y = element_text(colour = INK, size = rel(1.02)),
+    panel.grid.major = element_blank(),
+    plot.subtitle = element_text(colour = INK, face = "bold", size = rel(1.05))
   )
 
-ggsave("images/fig-security-category.svg", p_cat, width = 8, height = 3.6)
+p_audit <- p_sev + p_cat + patchwork::plot_layout(widths = c(1, 1.45))
+ggsave("images/fig-security-audit.svg", p_audit, width = 8, height = 3.0)
 
-message("Wrote images/fig-zarr-benchmark.svg, fig-security-severity.svg, fig-security-category.svg")
+message("Wrote images/fig-zarr-benchmark.svg, fig-security-audit.svg")
