@@ -1,0 +1,15 @@
+category,occurrences,packages,kind
+Memory safety,94,43,security
+Unsafe eval/parse,40,33,security
+Path traversal,35,30,security
+Integer overflow,35,27,security
+Unsafe file operation,33,31,security
+Unsafe deserialization,27,27,security
+Command injection,24,16,security
+Cross-site scripting,21,19,security
+Dependency risk,21,20,security
+SQL injection,17,11,security
+Deprecated insecure fn,14,13,security
+Authz / authn,7,7,security
+Hardcoded credential,4,4,security
+Insecure randomness,4,4,security

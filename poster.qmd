@@ -12,8 +12,8 @@ format:
     departments: "¹University of Colorado Anschutz · ²CUNY Graduate School of Public Health · ³Fred Hutchinson Cancer Center · ⁴Biology, Univ. of Padova · ⁵Channing Division, Brigham & Women's / Harvard · ⁶Cedars-Sinai Computational Biomedicine · ⁷Statistical Sciences, Univ. of Padova · ⁸Roswell Park Biostatistics & Bioinformatics"
 
     # --- Branding ---------------------------------------------------------
-    institution-logo: "/images/logo.svg" # leading / = project-root-relative; swap for a real logo
-    univ-logo-scale: "80"
+    # No institution logo: the title/author block spans ~70% of the 48in width.
+    title-column-size: "34"
 
     # --- Footer -----------------------------------------------------------
     footer-text: "Bioconductor U24CA289073 · ITCR Annual Meeting 2026"
@@ -21,8 +21,18 @@ format:
     footer-emails: "seandavi@gmail.com"
     footer-color: "1a5276"                # hex WITHOUT leading # (typst rgb())
 
-    keywords: ["Bioconductor", "cancer genomics", "multi-omics", "scalable computing", "R"]
+execute:
+  echo: false
+  warning: false
+  message: false
 ---
+
+```{r}
+#| label: setup
+#| include: false
+
+source("scripts/poster-common.R")
+```
 
 # Overview
 
@@ -43,6 +53,52 @@ we report progress across five areas.
 - **500,000+** unique IP downloads / year
 - **200+** packages security-audited
 - **1** cloud-native training platform (Orchestra)
+
+# Development Activity: Past 365 Days
+Every repository funded by this award carries the GitHub topic
+**`u24ca289073`**, so the grant's software output is *self-reporting*: the
+numbers below are counted straight from the GitHub API across all
+**`r n_repos`** tagged **software** repositories, as of
+`r format(as.Date(meta$window_end), "%d %B %Y")`.
+
+```{r}
+#| label: kpi-tiles
+#| output: asis
+
+kpi_grid(c(
+  kpi_tile(comma(n_commits), "commits"),
+  kpi_tile(n_people, "contributors"),
+  kpi_tile(n_prs, "pull requests merged"),
+  kpi_tile(sprintf("%d / %d", n_active, n_repos), "repositories active"),
+  kpi_tile(n_closed, "issues closed"),
+  kpi_tile(paste0(close_rate, "%"), "issue close rate")
+), ncol = 3)
+```
+
+All six figures cover the **past 365 days**. Commits exclude bot accounts, and
+`r meta$n_excluded` tagged-but-non-software repositories (manuscripts, a curated
+link list, a chat archive) are left out entirely. Issues closed are counted
+against `r n_opened` opened.
+
+Community adoption is **cumulative, not a 365-day count** — the portfolio has
+attracted **`r comma(n_stars)` GitHub stars** and **`r comma(n_forks)` forks**
+in total since each project began.
+
+```{r}
+#| label: tbl-popular
+#| tbl-cap: "Most-adopted packages. Stars and forks are all-time totals; commits and developers cover the past 365 days."
+
+repo_stats |>
+  slice_max(stars, n = 6) |>
+  transmute(
+    Package = sub("^.*/", "", repo),
+    Stars = stars,
+    Forks = forks,
+    Commits = commits,
+    Devs = contributors
+  ) |>
+  kable(align = c("l", "r", "r", "r", "r"))
+```
 
 # Multi-omic Data Integration
 

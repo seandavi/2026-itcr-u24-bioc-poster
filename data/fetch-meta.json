@@ -1,0 +1,13 @@
+{
+  "topic": "u24ca289073",
+  "window_days": 365,
+  "n_tagged": 64,
+  "n_excluded": 5,
+  "excluded": ["seandavi/awesome-cancer-variant-resources", "seandavi/2026-venice-spatial-hackathon-manuscript", "billila/pca_scwf_paper", "waldronlab/community-bioc-archive", "waldronlab/RaggedExperiment_SoftNote"],
+  "window_start": "2025-07-13",
+  "window_end": "2026-07-13",
+  "series_start": "2025-07-01",
+  "series_end": "2026-06-30",
+  "fetched_at": "2026-07-13 16:36:21 EDT",
+  "n_repos": 59
+}

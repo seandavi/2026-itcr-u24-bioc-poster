@@ -1,0 +1,60 @@
+repo,description,url,archived,language,stars,forks,open_issues,commits,contributors,merged_prs,issues_opened,issues_closed,releases
+seandavi/GEOquery,The bridge between the NCBI Gene Expression Omnibus and Bioconductor,https://github.com/seandavi/GEOquery,FALSE,R,115,39,8,81,3,35,16,31,0
+waldronlab/MultiAssayExperiment,Bioconductor package for management of multi-assay data,https://github.com/waldronlab/MultiAssayExperiment,FALSE,R,76,35,1,37,3,2,3,3,0
+drighelli/SpatialExperiment,NA,https://github.com/drighelli/SpatialExperiment,FALSE,R,74,21,30,0,0,0,3,1,0
+Bioconductor/BiocParallel,Bioconductor facilities for parallel evaluation,https://github.com/Bioconductor/BiocParallel,FALSE,R,69,31,33,6,2,1,4,1,0
+waldronlab/HGNChelper,Identify and correct invalid gene symbols,https://github.com/waldronlab/HGNChelper,FALSE,R,63,10,4,1,1,1,0,0,0
+seandavi/agentic-coding-intro,A brief introduction to agentic coding principles and practice,https://github.com/seandavi/agentic-coding-intro,FALSE,NA,46,5,0,16,2,2,0,0,0
+waldronlab/curatedTCGAData,Curated Data From The Cancer Genome Atlas (TCGA) as MultiAssayExperiment Objects,https://github.com/waldronlab/curatedTCGAData,FALSE,R,45,10,8,17,3,5,1,0,0
+waldronlab/cBioPortalData,"Integrate the cancer genomics portal, cBioPortal, using MultiAssayExperiment",https://github.com/waldronlab/cBioPortalData,FALSE,R,35,13,6,24,2,4,3,3,0
+waldronlab/TCGAutils,Toolbox package for organizing and working with TCGA data,https://github.com/waldronlab/TCGAutils,FALSE,R,31,7,1,48,2,4,0,0,0
+Bioconductor/DelayedArray,A unified framework for working transparently with on-disk and in-memory array-like datasets,https://github.com/Bioconductor/DelayedArray,FALSE,R,29,11,21,19,3,1,3,1,0
+waldronlab/MultiAssayWorkshop,Multi-omic Integration and Analysis of cBioPortal and TCGA data with MultiAssayExperiment,https://github.com/waldronlab/MultiAssayWorkshop,FALSE,TeX,25,4,0,0,0,0,0,0,0
+seandavi/BiocPkgTools,"Computable build reports, package metadata, and download stats from the Bioconductor project",https://github.com/seandavi/BiocPkgTools,FALSE,R,22,13,5,100,5,3,6,7,0
+waldronlab/enrichOmics,Functional enrichment analysis of high-throughput omics data,https://github.com/waldronlab/enrichOmics,FALSE,Dockerfile,20,11,2,0,0,0,0,0,0
+Bioconductor/AnnotationHub, Client for the Bioconductor AnnotationHub web resource,https://github.com/Bioconductor/AnnotationHub,FALSE,R,19,16,10,11,3,3,6,1,0
+waldronlab/SingleCellMultiModal,Single Cell multimodal data scripts for downloading datasets,https://github.com/waldronlab/SingleCellMultiModal,FALSE,R,19,9,1,24,2,4,0,0,0
+shbrief/GenomicSuperSignature,"Interpretation of RNAseq experiments through robust, efficient comparison to public databases",https://github.com/shbrief/GenomicSuperSignature,FALSE,R,16,9,9,3,1,0,1,0,0
+waldronlab/PublicDataResources,"Public data resources and Bioconductor: The goal of this workshop is to introduce Bioconductor packages for finding, accessing, and using large-scale public data resources including the Gene Expression Omnibus GEO, Sequence Read Archive SRA, the Genomic Data Commons GDC, and Bioconductor-hosted curated data resources for metagenomics, pharmacogenomics PharmacoDB, and The Cancer Genome Atlas.",https://github.com/waldronlab/PublicDataResources,FALSE,TeX,15,4,2,0,0,0,0,0,0
+waldronlab/GSEABenchmarkeR,Reproducible GSEA Benchmarking,https://github.com/waldronlab/GSEABenchmarkeR,FALSE,R,14,6,2,8,2,4,0,0,0
+Bioconductor/BiocFileCache,Manage Files Across Sessions,https://github.com/Bioconductor/BiocFileCache,FALSE,R,14,9,11,11,3,3,4,2,0
+waldronlab/curatedOvarianData,The curatedOvarianData package provides data for gene expression analysis in patients with ovarian cancer,https://github.com/waldronlab/curatedOvarianData,FALSE,R,13,4,0,10,3,5,0,0,0
+Bioconductor/HDF5Array,HDF5 datasets as array-like objects in R,https://github.com/Bioconductor/HDF5Array,FALSE,R,12,14,8,8,2,0,3,0,0
+Bioconductor/SparseArray,High-performance sparse data representation and manipulation in R,https://github.com/Bioconductor/SparseArray,FALSE,C,11,3,2,46,3,1,5,7,0
+Bioconductor/ExperimentHub,Client to access ExperimentHub resources,https://github.com/Bioconductor/ExperimentHub,FALSE,R,11,14,7,10,4,2,3,0,0
+vjcitn/BiocOncoTK,Bioconductor components for general cancer genomics,https://github.com/vjcitn/BiocOncoTK,FALSE,R,11,3,1,0,0,0,0,0,0
+waldronlab/CNVRanger,Functionality for CNV analysis,https://github.com/waldronlab/CNVRanger,FALSE,R,8,7,14,7,2,3,0,0,0
+ccb-hms/scConform,Uncertainty quantification for cell type annotation using conformal inference,https://github.com/ccb-hms/scConform,FALSE,R,8,1,2,48,3,13,0,0,0
+Bioconductor/S4Arrays,Foundation of array-like containers in Bioconductor,https://github.com/Bioconductor/S4Arrays,FALSE,R,7,2,1,10,2,0,1,1,0
+waldronlab/MultiAssayExperiment.TCGA,The pipeline to produce TCGA data as MultiAssayExperiment objects,https://github.com/waldronlab/MultiAssayExperiment.TCGA,FALSE,R,7,4,3,0,0,0,0,0,0
+waldronlab/ai-agent-skills,"A collection of AI agent skills relevant to our work, including analysis and development of R/Bioconductor packages + statistical and bioinformatic analysis.",https://github.com/waldronlab/ai-agent-skills,TRUE,NA,6,2,0,56,2,8,1,1,0
+Bioconductor/ZarrArray,Bring Zarr datasets in R as DelayedArray objects,https://github.com/Bioconductor/ZarrArray,FALSE,R,5,2,1,20,4,3,3,2,0
+seandavi/state-cancer-profile-scraper,Bulk access and download state cancer profiles data. See the releases link for latest data. ,https://github.com/seandavi/state-cancer-profile-scraper,FALSE,Python,5,1,0,34,2,10,4,4,12
+Bioconductor/RaggedExperiment,Matrix-like representations of mutation and CN data,https://github.com/Bioconductor/RaggedExperiment,FALSE,R,5,4,3,4,1,0,0,0,0
+billila/imageTCGA,NA,https://github.com/billila/imageTCGA,FALSE,R,4,3,3,2,1,0,3,0,0
+waldronlab/OmicsMLRepoData,Translate Bioconductor resources into AI/ML-ready format + Manual curation/harmonization of the metadata for improved usability,https://github.com/waldronlab/OmicsMLRepoData,FALSE,R,4,0,9,47,2,8,17,12,0
+Bioconductor/h5mread,A fast HDF5 reader,https://github.com/Bioconductor/h5mread,FALSE,C,3,1,1,11,3,1,1,0,0
+Bioconductor/GenomicFiles,Distributed computing by file or by range,https://github.com/Bioconductor/GenomicFiles,FALSE,R,3,7,3,11,3,0,0,0,0
+waldronlab/bedbaser,An R client for bedbase.org,https://github.com/waldronlab/bedbaser,FALSE,R,3,2,5,35,4,3,2,3,0
+waldronlab/VisiumIO,Import spaceranger output and 10X spatial data,https://github.com/waldronlab/VisiumIO,FALSE,R,3,2,0,110,2,1,10,12,0
+vjcitn/YESCDS,Cancer Data Science resources for DFCI YES for CURE,https://github.com/vjcitn/YESCDS,FALSE,Jupyter Notebook,3,3,5,10,1,1,4,0,0
+seandavi/BiocBuildDB,Longitudinal Bioc build database,https://github.com/seandavi/BiocBuildDB,FALSE,R,2,4,1,33,3,4,10,11,0
+shbrief/OmicsMLRepoR,Bioconductor package to access the harmonized metadata through ontology,https://github.com/shbrief/OmicsMLRepoR,FALSE,R,2,3,17,44,4,3,7,3,0
+seandavi/refinebioc,The bridge between refine.bio and Bioconductor,https://github.com/seandavi/refinebioc,FALSE,R,2,2,5,0,0,0,0,0,0
+LiNk-NY/snapi,Query the clinical tables NIH API,https://github.com/LiNk-NY/snapi,FALSE,R,1,0,0,22,2,2,0,0,0
+waldronlab/TENxIO,Bioconductor interface to 10X files,https://github.com/waldronlab/TENxIO,FALSE,R,1,0,1,14,2,1,0,0,0
+vjcitn/xenLite,Lightweight approach to managing Xenium experiments,https://github.com/vjcitn/xenLite,FALSE,R,1,0,1,0,0,0,0,0,0
+seandavi/BiocHubsAPI,Bioconductor Hubs API ,https://github.com/seandavi/BiocHubsAPI,FALSE,Python,1,0,1,35,1,0,1,0,0
+shbrief/curatedMetagenomicDataODM,Genestack's Open Data Management (ODM) setup for curatedMetagenomicData curation,https://github.com/shbrief/curatedMetagenomicDataODM,FALSE,R,1,1,0,6,2,1,1,1,0
+Bioconductor/BiocHubsIngestR,Helper package for users to upload data to temporary BiocHubsIngest endpoints,https://github.com/Bioconductor/BiocHubsIngestR,FALSE,R,1,0,0,0,0,0,0,0,0
+vjcitn/TxRegInfra2,"Software for exploring transcriptional regulatory networks, currently using MongoDB documents for various genomic feature types",https://github.com/vjcitn/TxRegInfra2,FALSE,R,1,0,1,0,0,0,0,0,0
+waldronlab/oncoKBData,Expose the Onco KB API via R / Bioconductor,https://github.com/waldronlab/oncoKBData,FALSE,R,1,0,0,1,1,1,0,0,0
+waldronlab/ITCR-bioconductor,Tracking for project 1U24CA289073-01 ,https://github.com/waldronlab/ITCR-bioconductor,FALSE,HTML,0,1,0,33,1,1,0,0,0
+seandavi/romicidx,R client for accessing the omicidx database,https://github.com/seandavi/romicidx,FALSE,R,0,0,0,28,1,0,0,0,0
+seandavi/bioc-r-universe-build-db,Maintain a time series dataset of r universe builds.,https://github.com/seandavi/bioc-r-universe-build-db,FALSE,Python,0,1,1,26,2,6,4,3,0
+waldronlab/XeniumIO,software for importing 10X Xenium data,https://github.com/waldronlab/XeniumIO,FALSE,R,0,0,0,14,3,2,0,0,0
+hpages/hovernethelp,NA,https://github.com/hpages/hovernethelp,FALSE,R,0,1,0,3,1,0,0,0,0
+seandavi/2026-itcr-u24-bioc-poster,Bioconductor U24CA289073 ITCR 2026 progress-update poster (Quarto + Typst),https://github.com/seandavi/2026-itcr-u24-bioc-poster,FALSE,Typst,0,0,0,4,1,0,0,0,0
+waldronlab/HGNCREST,Query the HGNC REST API with R,https://github.com/waldronlab/HGNCREST,FALSE,R,0,0,0,1,1,1,0,0,0
+waldronlab/curatedCRCData,The curatedCRCData package provides ExpressionSet data with curated metadata and microarray gene expression data from colorectal cancer tumors.,https://github.com/waldronlab/curatedCRCData,FALSE,R,0,0,0,17,4,2,0,0,0
+Bioconductor/BiocPkgDash,shiny app for visualizing Bioconductor package statuses,https://github.com/Bioconductor/BiocPkgDash,FALSE,R,0,0,0,80,2,0,0,0,0

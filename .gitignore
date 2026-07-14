@@ -3,8 +3,15 @@
 *_files/
 /_output/
 
-# Rendered poster (regenerate with `quarto render`; comment out to commit the PDF)
+# Rendered posters are build output -- regenerate with `quarto render`.
+# poster-hybrid.pdf is the EXCEPTION: it is the print deliverable, so it is
+# committed deliberately (see the negation below).
 poster.pdf
+poster-aims.pdf
+poster-products.pdf
+poster-evidence.pdf
+poster-numbers.pdf
 
 # OS cruft
 .DS_Store
+poster-options.html

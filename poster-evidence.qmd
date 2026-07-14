@@ -1,0 +1,156 @@
+---
+title: "Cancer Genomics: Integrative and Scalable Solutions in R/Bioconductor — Progress Update"
+format:
+  poster-typst:
+    size: "48x36"
+    num-columns: "3"
+    body-font-size: "28"
+    poster-authors: "Sean Davis¹, Sehyun Oh², Marcel Ramos², Hervé Pagès³, Ilaria Billato⁴, Eslam Abousamra², Vincent Carey⁵, Lori Kern⁸, Alex Mahmoud, Mohamed Omar⁶, Andres Wokaty², Nathan Sheffield⁹, Chiara Romualdi⁴, Davide Risso⁷, Levi Waldron²"
+    departments: "¹University of Colorado Anschutz · ²CUNY Graduate School of Public Health · ³Fred Hutchinson Cancer Center · ⁴Biology, Univ. of Padova · ⁵Channing Division, Brigham & Women's / Harvard · ⁶Cedars-Sinai Computational Biomedicine · ⁷Statistical Sciences, Univ. of Padova · ⁸Roswell Park Biostatistics & Bioinformatics · ⁹University of Virginia"
+    title-column-size: "34"
+    footer-text: "Bioconductor U24CA289073 · ITCR Annual Meeting 2026"
+    footer-url: "bioconductor.org"
+    footer-emails: "seandavi@gmail.com"
+    footer-color: "1a5276"
+
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("scripts/poster-common.R")
+```
+
+# Cloud-Native Arrays: ZarrArray
+
+**ZarrArray** puts Zarr behind `DelayedArray`, so a matrix living in cloud
+object storage behaves exactly like an in-memory R matrix — and every
+downstream consumer works unchanged.
+
+**Accepted 3 April 2026 · Bioconductor 3.23 · v1.0.0**
+
+![**Zarr vs. HDF5** on the 1.3M Brain Cell dataset (27,998 × 50,000). **Chunk
+geometry dominates every other factor.** At 1000×1000 chunks Zarr **writes ~2×
+faster than HDF5** (29 s vs 56 s) and reads at near parity. Small chunks favour
+scattered reads but make Zarr writes pathological — it writes one file per
+chunk.](images/fig-zarr-benchmark.svg){width=100%}
+
+Reads Zarr **directly from S3**. Writes **Zarr v3** by default. Extracting the
+backend from **Rarr** cut that package's dependencies **37 → 24**. Sparse Zarr
+support is in review.
+
+# Every TCGA Slide, as Bioconductor Objects
+
+![**HoVer-Net cell segmentation** on a TCGA slide, coloured by cell type. This
+per-nucleus layer — position, class, and morphology — underlies every downstream
+analysis.](images/hovernet-overlay.png){width=100%}
+
+```{r}
+#| label: path-tiles
+#| output: asis
+kpi_grid(c(
+  kpi_tile(comma(11765), "whole-slide images"),
+  kpi_tile("32", "cancer types"),
+  kpi_tile("13.6 TB", "open, no login")
+), ncol = 3)
+```
+
+**imageFeatureTCGA**, **imageTCGAutils**, **HistoImagePlot** — all three
+**accepted and released at v1.0.0 in Bioconductor 3.23**. HoVer-Net nuclear
+segmentation and Prov-GigaPath 768-dim slide embeddings across **11,765 images
+from 9,640 cases**, served with **anonymous access**. `linkTCGA()` joins image
+features to `curatedTCGAData` as a `MultiAssayExperiment` — morphology and
+molecular data in one object.
+
+# Auditing the Ecosystem with an LLM
+
+Each package is cloned from Bioconductor git; its R and native source is sent to
+an LLM under a fixed rubric that forces every finding into one of **19
+standardized labels** with a severity. **222 packages** audited; **201 (90.5%)**
+carried at least one finding.
+
+![**683 findings** across 222 core packages. These are **unvalidated LLM
+output**, undergoing maintainer review before
+disclosure.](images/fig-security-severity.svg){width=100%}
+
+![Security-specific finding classes. Memory-safety findings concentrate in
+C/C++ code.](images/fig-security-category.svg){width=100%}
+
+# Metadata That Machines Can Read
+
+**OmicsMLRepoR** *(published, Database 2026)* — **212,027 samples**, **468
+studies**, manually harmonized and ontology-mapped. Treatment information
+scattered across **254 separate cBioPortal attributes** was condensed into
+**one**, making cross-study treatment queries possible for the first time.
+
+**MetaHarmonizer** *(preprint)* maps columns to a schema (**71.6%** top-1, GDC
+benchmark) and values to ontology terms (**77.9–95.5%** top-1), locally and
+deterministically. Its control experiment is a warning to the field: **three of
+five LLMs reproduce 80–100% of a public benchmark's identifiers from memory.**
+
+# Data Access at Scale
+
+**GEOquery** `getRNASeqData()` returns NCBI's precomputed RNA-seq counts as a
+`SummarizedExperiment` — **>1 million** samples previously unreachable from R.
+
+**omicidx** serves daily NCBI metadata as Parquet over plain HTTPS — DuckDB, no
+API key: **42.8M SRA runs · 8.5M GEO samples · 51M BioSamples**.
+
+**bedbaser** brings **BEDbase** into R: **662,590 BED files**, **108 genomes**,
+returned as `GRanges`. **refget Sequence Collections**, led by this thrust, is
+now an **approved GA4GH standard**.
+
+# A Year of Development
+
+```{r}
+#| label: dev-tiles
+#| output: asis
+kpi_grid(c(
+  kpi_tile(comma(n_commits), "commits"),
+  kpi_tile(n_people, "contributors"),
+  kpi_tile(n_prs, "PRs merged"),
+  kpi_tile("5", "packages accepted"),
+  kpi_tile(sprintf("%d / %d", n_active, n_repos), "repos active"),
+  kpi_tile(paste0(close_rate, "%"), "issue close rate")
+), ncol = 3)
+```
+
+Across **`r n_repos`** repositories tagged **`u24ca289073`**, so the award's
+output is *self-reporting*. Bots, manuscripts, and curated lists excluded.
+
+# Training & Community
+
+**Orchestra** — a Kubernetes-native workshop platform. Each participant gets an
+isolated RStudio session on demand; node pools **scale to zero**, so idle
+workshops cost nothing, and participants extend their own sessions.
+
+**Venice Spatial Hackathon** — 27 researchers, 4 teams, 3 days. A
+35,558 × 48,002 px slide carrying **333,207 segmented nuclei** could not be
+loaded into memory at all; the chunked raster–polygon pipeline built at the
+hackathon processes it in **986 s**.
+
+# Selected Outputs
+
+**Published**
+
+- **OmicsMLRepoR** — curation and harmonization of metagenomic and cancer-genomic
+  metadata. *Database* (2026). `10.1093/database/baag027`
+- **refget Sequence Collections** — an **approved GA4GH standard**, led by this
+  project's genomic-region thrust.
+
+**Preprints / in submission**
+
+- **MetaHarmonizer** — metadata harmonization, and a contamination control for
+  inflated LLM benchmark scores. bioRxiv (2026).
+- **Spatial Data & Image Analysis Hackathon** — BioHackrXiv, in submission.
+
+**Accepted into Bioconductor 3.23**
+
+`ZarrArray` · `imageFeatureTCGA` · `imageTCGAutils` · `HistoImagePlot` · `bedbaser`
+
+Supported by **NCI U24CA289073**. `BiocManager::install()` ·
+[github.com/topics/u24ca289073](https://github.com/topics/u24ca289073)
