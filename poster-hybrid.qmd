@@ -2,12 +2,12 @@
 title: "Cancer Genomics: Integrative and Scalable Solutions in R/Bioconductor — Progress Update"
 format:
   poster-typst:
-    size: "48x36"
+    size: "44x33"
     num-columns: "4"
-    body-font-size: "30"
+    body-font-size: "29"
     poster-authors: "Sean Davis¹, Sehyun Oh², Marcel Ramos², Hervé Pagès³, Ilaria Billato⁴, Eslam Abousamra², Vincent Carey⁵, Lori Kern⁸, Alex Mahmoud, Mohamed Omar⁶, Andres Wokaty², Nathan Sheffield⁹, Chiara Romualdi⁴, Davide Risso⁷, Levi Waldron²"
     departments: "¹University of Colorado Anschutz · ²CUNY Graduate School of Public Health · ³Fred Hutchinson Cancer Center · ⁴Biology, Univ. of Padova · ⁵Channing Division, Brigham & Women's / Harvard · ⁶Cedars-Sinai Computational Biomedicine · ⁷Statistical Sciences, Univ. of Padova · ⁸Roswell Park Biostatistics & Bioinformatics · ⁹University of Virginia"
-    title-column-size: "34"
+    title-column-size: "31"
     footer-text: "Bioconductor U24CA289073 · ITCR Annual Meeting 2026"
     footer-url: "bioconductor.org"
     footer-emails: "seandavi@gmail.com"
@@ -22,6 +22,11 @@ execute:
 ```{r}
 #| label: setup
 #| include: false
+
+# Print size is 44x33in (the largest 4:3 that fits the printer's 44x44 limit),
+# ~17% less area than 48x36. Card and tile type is set in absolute points and
+# does not follow body-font-size, so it is scaled to match.
+Sys.setenv(POSTER_SCALE = "0.85")
 source("scripts/poster-common.R")
 ```
 

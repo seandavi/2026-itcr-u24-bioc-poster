@@ -41,8 +41,15 @@ ACCENT_BG <- "#e6eff7"
 
 # --- Typst helpers -----------------------------------------------------------
 
+# Card and tile type is set in absolute points, so it does NOT follow the
+# `body-font-size` in the poster YAML. Scale it here when the page shrinks,
+# otherwise the prose shrinks and the cards do not — and a card-heavy column
+# overflows. 1.0 = the 48x36 sizing; the 44x33 print size uses ~0.85.
+SCALE <- as.numeric(Sys.getenv("POSTER_SCALE", "1"))
+pt <- function(x) round(x * SCALE)
+
 # A stat tile: big number over a caption.
-kpi_tile <- function(value, label, value_size = 58, label_size = 20) {
+kpi_tile <- function(value, label, value_size = pt(58), label_size = pt(20)) {
   sprintf(
     'box(fill: rgb("%s"), radius: 8pt, inset: 16pt, width: 100%%)[
        #align(center)[
@@ -68,15 +75,15 @@ kpi_grid <- function(tiles, ncol = 3) {
 # `body` is Typst markup; keep it short.
 card <- function(title, body, status = NULL) {
   status_line <- if (is.null(status)) "" else sprintf(
-    '#text(size: 18pt, fill: rgb("%s"))[%s] #linebreak()', BLUE, status
+    '#text(size: %dpt, fill: rgb("%s"))[%s] #linebreak()', pt(18), BLUE, status
   )
   sprintf(
-    'box(fill: rgb("%s"), radius: 8pt, inset: 14pt, width: 100%%)[
-       #text(size: 26pt, weight: "bold", fill: rgb("%s"))[%s] #linebreak()
+    'box(fill: rgb("%s"), radius: 8pt, inset: %dpt, width: 100%%)[
+       #text(size: %dpt, weight: "bold", fill: rgb("%s"))[%s] #linebreak()
        %s
-       #text(size: 22pt, fill: rgb("%s"))[%s]
+       #text(size: %dpt, fill: rgb("%s"))[%s]
      ]',
-    TILE_BG, BLUE_DARK, title, status_line, INK, body
+    TILE_BG, pt(14), pt(26), BLUE_DARK, title, status_line, pt(22), INK, body
   )
 }
 
