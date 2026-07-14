@@ -30,6 +30,10 @@
   // Color of the footer.
   footer_color: "Hex Color Code",
 
+  // Ink colour for the footer text. The footer bar is a dark fill, so this
+  // defaults to a near-white rather than inheriting the body's dark ink.
+  footer_text_color: "eaf2f8",
+
   // DEFAULTS
   // ========
   // For 3-column posters, these are generally good defaults.
@@ -101,10 +105,14 @@
         inset: 20pt,
         radius: 10pt,
         [
-          #text(font: "Courier", size: footer_url_font_size, footer_url) 
-          #h(1fr) 
-          #text(size: footer_text_font_size, smallcaps(footer_text)) 
-          #h(1fr) 
+          // The footer bar is a dark fill, and text here would otherwise
+          // inherit the body's near-black ink. Light ink: 7.3:1 against the
+          // default footer colour (#1a5276).
+          #set text(fill: rgb(footer_text_color))
+          #text(font: "Courier", size: footer_url_font_size, footer_url)
+          #h(1fr)
+          #text(size: footer_text_font_size, smallcaps(footer_text))
+          #h(1fr)
           #text(font: "Courier", size: footer_url_font_size, footer_email_ids)
         ]
       )

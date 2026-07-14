@@ -29,15 +29,19 @@ than install it into a global Typst package dir, it is **vendored in-tree** at
 `_extensions/quarto-ext/poster/typst-poster-lib.typ` and imported by relative
 path — so the repo is self-contained and the template code is reviewable in git.
 
-Three local modifications to the vendored library:
+Four local modifications to the vendored library:
 
 1. Heading `show` rule updated from the removed `locate(loc => …)` API to
    `context { counter(heading).get() }` for Typst ≥ 0.12.
 2. Import rewired to the local vendored file (no `@local`/`@preview` dependency).
 3. The header logo is optional. With no `institution-logo` set, the title/author
    block spans the full `title-column-size` instead of leaving an empty grid
-   cell. This poster runs without a logo and sets `title-column-size: "34"`
-   (≈70% of the 48in width).
+   cell. This poster runs without a logo and sets `title-column-size` to the
+   full content width.
+4. Footer text is light (`footer-text-color`, default `eaf2f8`). It previously
+   inherited the body's near-black ink and sat unreadably on the dark footer
+   bar; the default now clears 7.3:1 against `footer-color: "1a5276"`. Override
+   it in the YAML if you pick a light footer colour.
 
 ## Repo activity stats
 

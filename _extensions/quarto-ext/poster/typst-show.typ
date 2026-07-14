@@ -35,6 +35,7 @@
 
   // Color of the footer.
   $if(footer-color)$ footer_color: "$footer-color$", $endif$
+  $if(footer-text-color)$ footer_text_color: "$footer-text-color$", $endif$
 
   // DEFAULTS
   // ========
